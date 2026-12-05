@@ -8,7 +8,7 @@ This repository contains sensitive files that are excluded from Git to protect c
 
 The following files contain sensitive information and are NOT tracked in Git:
 
-1. **contact-phpmailer.php** - Contains SMTP password for email delivery
+1. **mail-config.php** - Gmail SMTP App Password for the contact form. Lives on the server one level above `public_html`, never in the repo (see PHPMAILER-SETUP.md)
 2. **updates/phpmailerw/get_oauth_token.php** - Contains OAuth client ID and secret
 3. **updates/assets/phpmailer/mail.php** - May contain email credentials
 
@@ -16,7 +16,6 @@ The following files contain sensitive information and are NOT tracked in Git:
 
 Template versions are provided with placeholder values:
 
-- `contact-phpmailer.php.template` - Template for SMTP email configuration
 - `updates/phpmailerw/get_oauth_token.php.template` - Template for OAuth setup
 
 ### How to Set Up on Server
@@ -62,6 +61,7 @@ Your `.gitignore` file now protects:
 ```
 # Email configuration (contains passwords)
 contact-phpmailer.php
+mail-config.php
 
 # OAuth and sensitive configuration files
 updates/phpmailerw/get_oauth_token.php

@@ -1,117 +1,57 @@
-# PHPMailer Configuration Guide
+# Contact Form Email Setup
 
-## Gmail SMTP Setup
+The contact form (`contact.php`) sends mail through **Gmail SMTP** using
+[PHPMailer](https://github.com/PHPMailer/PHPMailer) 6.9.3, vendored in
+`includes/PHPMailer/` (LGPL-2.1, see `includes/PHPMailer/LICENSE`).
 
-To send emails through Gmail, you need to use an **App Password** (not your regular Gmail password).
+- **From:** `MyCiti Website <myciti.bidadi@gmail.com>`
+- **To:** `mycitilayout@gmail.com` (`RECIPIENT_EMAIL` in `contact.php`)
+- **Reply-To:** the visitor's email, so replying in Gmail goes straight to them
 
-### Steps to Generate Gmail App Password:
+PHP `mail()` is not used: `mycitibidadi.com` has no SPF/DKIM records, so Gmail
+silently rejected those messages.
 
-1. **Enable 2-Step Verification**
-   - Go to https://myaccount.google.com/security
-   - Click "2-Step Verification"
-   - Follow the setup process
+## 1. Gmail App Password
 
-2. **Generate App Password**
-   - Go to https://myaccount.google.com/apppasswords
-   - Select "Mail" and "Other (Custom name)"
-   - Name it "MyCiti Website"
-   - Click "Generate"
-   - **Copy the 16-character password** (e.g., `abcd efgh ijkl mnop`)
+1. Sign in to Google as **myciti.bidadi@gmail.com**.
+2. Turn on 2-Step Verification: https://myaccount.google.com/security
+3. Create an App Password named `MyCiti Website`: https://myaccount.google.com/apppasswords
+4. Copy the 16-character password and remove the spaces.
 
-3. **Update contact-phpmailer.php**
-   - Open `contact-phpmailer.php`
-   - Find line: `define("SMTP_PASSWORD", "");`
-   - Replace with: `define("SMTP_PASSWORD", "your-app-password-here");`
-   - Remove spaces from the app password
+Changing the Google account password revokes App Passwords; create a new one
+and update `mail-config.php` if that happens.
 
-### Example Configuration:
+## 2. mail-config.php on the server
+
+Create it in hPanel File Manager one level **above** `public_html`, so it is
+not web-accessible:
+
+```
+/home/uXXXXXXXXX/domains/mycitibidadi.com/
+├── mail-config.php      <- here
+└── public_html/
+    └── contact.php      (loads __DIR__ . '/../mail-config.php')
+```
 
 ```php
-define("SMTP_HOST", "smtp.gmail.com");
-define("SMTP_PORT", 587);
-define("SMTP_USERNAME", "mycitilayout@gmail.com");
-define("SMTP_PASSWORD", "abcdefghijklmnop");  // 16-char app password
-define("SMTP_SECURE", "tls");
+<?php
+define('SMTP_USERNAME', 'myciti.bidadi@gmail.com');
+define('SMTP_PASSWORD', 'abcdefghijklmnop'); // App Password, no spaces
 ```
 
-## Alternative Email Providers
+Never commit this file (it is in `.gitignore`).
+`https://mycitibidadi.com/mail-config.php` must return 404.
 
-### Microsoft Outlook/Office 365:
-```php
-define("SMTP_HOST", "smtp-mail.outlook.com");
-define("SMTP_PORT", 587);
-define("SMTP_USERNAME", "your-email@outlook.com");
-define("SMTP_PASSWORD", "your-password");
-define("SMTP_SECURE", "tls");
-```
+## 3. Testing / troubleshooting
 
-### Yahoo Mail:
-```php
-define("SMTP_HOST", "smtp.mail.yahoo.com");
-define("SMTP_PORT", 587);
-define("SMTP_USERNAME", "your-email@yahoo.com");
-define("SMTP_PASSWORD", "your-app-password");
-define("SMTP_SECURE", "tls");
-```
+Submit the form on `/association.php`. The message should arrive at
+`mycitilayout@gmail.com` and appear in the Sent folder of `myciti.bidadi@gmail.com`.
 
-### Custom SMTP Server:
-```php
-define("SMTP_HOST", "mail.yourdomain.com");
-define("SMTP_PORT", 587);  // or 465 for SSL
-define("SMTP_USERNAME", "contact@yourdomain.com");
-define("SMTP_PASSWORD", "your-password");
-define("SMTP_SECURE", "tls");  // or "ssl"
-```
+If the visitor sees the "Email service is temporarily unavailable" error,
+check hPanel -> Advanced -> Error Logs for a `Contact form:` line:
 
-## Update Your Website Form
-
-Change the form action in `index.html` from:
-```html
-<form action="contact.php" method="POST">
-```
-
-To:
-```html
-<form action="contact-phpmailer.php" method="POST">
-```
-
-## Testing
-
-1. **Update the SMTP password** in `contact-phpmailer.php`
-2. **Update the form action** in `index.html`
-3. **Upload to your web server** (won't work on localhost without mail config)
-4. **Test using** `test-form-manually.html`
-5. **Check email** at mycitilayout@gmail.com
-
-## Troubleshooting
-
-### "SMTP connect() failed"
-- Check your app password is correct
-- Verify 2-step verification is enabled
-- Ensure your hosting allows outbound SMTP connections
-
-### "Could not authenticate"
-- Double-check username and password
-- Make sure you're using an app password (not regular password)
-- Verify the email address is correct
-
-### Email not received
-- Check spam/junk folder
-- Verify recipient email is correct
-- Check server error logs for details
-
-## Security Notes
-
-⚠️ **IMPORTANT**: 
-- Never commit passwords to Git
-- Use environment variables for production
-- Keep `contact-phpmailer.php` secure
-- Add to `.gitignore` if storing passwords in file
-
-## Need Help?
-
-If you encounter issues:
-1. Check PHP error logs on your server
-2. Test with a simple PHP script first
-3. Contact your hosting provider about SMTP support
-4. Consider using a transactional email service (SendGrid, Mailgun, etc.)
+| Log message | Fix |
+|---|---|
+| `mail-config.php not found` | File is missing or in the wrong folder (see step 2) |
+| `SMTP Error: Could not authenticate` | Wrong/revoked App Password, or 2-Step Verification off |
+| `SMTP connect() failed` / timeout | Host blocking port 587: switch `contact.php` to port 465 with `ENCRYPTION_SMTPS` |
