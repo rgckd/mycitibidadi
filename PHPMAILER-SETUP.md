@@ -1,12 +1,19 @@
 # Contact Form Email Setup
 
-The contact form (`contact.php`) sends mail through **Gmail SMTP** using
+Both site forms send mail through **Gmail SMTP** via `includes/mailer.php`
+(`sendSiteMail()`):
+
+- the Contact Us form (`contact.php`)
+- the Sell / Buy "Contact MCOA" form (`plot-enquiry.php`, opened from the
+  banner rendered by `assets/js/mcoa-promo.js` on every page)
+
+They use
 [PHPMailer](https://github.com/PHPMailer/PHPMailer) 6.9.3, vendored in
 `includes/PHPMailer/` (LGPL-2.1, see `includes/PHPMailer/LICENSE`).
 
 - **From:** `MyCiti Website <myciti.bidadi@gmail.com>`
-- **To:** `mycitilayout@gmail.com` (`RECIPIENT_EMAIL` in `contact.php`)
-- **Reply-To:** the visitor's email, so replying in Gmail goes straight to them
+- **To:** `mycitilayout@gmail.com` (`MAIL_RECIPIENT_EMAIL` in `includes/mailer.php`)
+- **Reply-To:** the visitor's email for Contact Us (the Sell/Buy form collects a phone number instead)
 
 PHP `mail()` is not used: `mycitibidadi.com` has no SPF/DKIM records, so Gmail
 silently rejected those messages.
@@ -30,7 +37,7 @@ not web-accessible:
 /home/uXXXXXXXXX/domains/mycitibidadi.com/
 ├── mail-config.php      <- here
 └── public_html/
-    └── contact.php      (loads __DIR__ . '/../mail-config.php')
+    └── includes/mailer.php  (loads __DIR__ . '/../../mail-config.php')
 ```
 
 ```php
@@ -48,10 +55,10 @@ Submit the form on `/association.php`. The message should arrive at
 `mycitilayout@gmail.com` and appear in the Sent folder of `myciti.bidadi@gmail.com`.
 
 If the visitor sees the "Email service is temporarily unavailable" error,
-check hPanel -> Advanced -> Error Logs for a `Contact form:` line:
+check hPanel -> Advanced -> Error Logs for a `Site mail:` line:
 
 | Log message | Fix |
 |---|---|
 | `mail-config.php not found` | File is missing or in the wrong folder (see step 2) |
 | `SMTP Error: Could not authenticate` | Wrong/revoked App Password, or 2-Step Verification off |
-| `SMTP connect() failed` / timeout | Host blocking port 587: switch `contact.php` to port 465 with `ENCRYPTION_SMTPS` |
+| `SMTP connect() failed` / timeout | Host blocking port 587: switch `includes/mailer.php` to port 465 with `ENCRYPTION_SMTPS` |

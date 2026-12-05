@@ -27,6 +27,7 @@ $current_page = isset($current_page) ? $current_page : 'home';
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="assets/css/video.min.css">
 	<link rel="stylesheet" href="assets/css/it-source.css">
+	<link rel="stylesheet" href="assets/css/mcoa-promo.css?v=20261205">
 </head>
 
 <body class="s-it" data-spy="scroll" data-target=".it-up-main-navigation" data-offset="80">
@@ -111,4 +112,7 @@ $current_page = isset($current_page) ? $current_page : 'home';
 	</header>
 <!-- End of header section
 	============================================= -->
+
+<!-- Sell/Buy banner + social strip (shared, see assets/js/mcoa-promo.js) -->
+	<script src="assets/js/mcoa-promo.js?v=20261205"></script>
 

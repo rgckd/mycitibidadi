@@ -15,81 +15,8 @@
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="assets/css/video.min.css">
 	<link rel="stylesheet" href="assets/css/it-source.css">
+	<link rel="stylesheet" href="assets/css/mcoa-promo.css?v=20261205">
 	<style>
-		.owners-info-box {
-			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-			padding: 25px 30px;
-			border-radius: 15px;
-			margin-bottom: 30px;
-			box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-			display: flex;
-			align-items: center;
-			gap: 20px;
-		}
-		
-		.owners-info-box .info-icon {
-			flex-shrink: 0;
-			width: 70px;
-			height: 70px;
-			background: rgba(255, 255, 255, 0.2);
-			border-radius: 50%;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-		}
-		
-		.owners-info-box .info-icon i {
-			font-size: 35px;
-			color: white;
-		}
-		
-		.owners-info-box .info-text {
-			flex: 1;
-			color: white;
-		}
-		
-		.owners-info-box .info-text h4 {
-			margin: 0 0 8px 0;
-			font-size: 20px;
-			font-weight: 700;
-			color: white;
-			letter-spacing: 0.5px;
-		}
-		
-		.owners-info-box .info-text p {
-			margin: 0;
-			font-size: 16px;
-			line-height: 1.6;
-			color: rgba(255, 255, 255, 0.95);
-			font-weight: 500;
-		}
-		
-		@media (max-width: 768px) {
-			.owners-info-box {
-				flex-direction: column;
-				text-align: center;
-				padding: 20px;
-			}
-			
-			.owners-info-box .info-icon {
-				width: 60px;
-				height: 60px;
-			}
-			
-			.owners-info-box .info-icon i {
-				font-size: 30px;
-			}
-			
-			.owners-info-box .info-text h4 {
-				font-size: 18px;
-			}
-			
-			.owners-info-box .info-text p {
-				font-size: 15px;
-			}
-		}
-		
 		/* QR Code Styling */
 		.it-up-about-img-wrap img {
 			width: 100%;
@@ -198,16 +125,6 @@
 		}
 
 		/* Extra top spacing for Owners page first section under sticky header */
-		.owners-top-gap {
-			margin-top: 154px;
-		}
-
-		@media (max-width: 991px) {
-			.owners-top-gap {
-				margin-top: 120px;
-			}
-		}
-
 		.fee-schedule-image {
 			width: 75%;
 			max-width: 100%;
@@ -302,38 +219,8 @@ https://x.com/myciti_bidadi" target="_blank"><i class="fab fa-twitter"></i></a>
 <!-- End of header section
 	============================================= -->
 
-<!-- Start of owners intro section
-	============================================= -->
-	<section id="it-up-owners-intro" class="owners-top-gap">
-		<div class="container">
-			<div class="owners-info-box">
-				<div class="info-icon">
-					<i class="fas fa-info-circle"></i>
-				</div>
-				<div class="info-text">
-					<h4>Owners will find everything they need on this page.</h4>
-					<p>This page has the steps for owners on how to Obtain eKhatha, Get NOC and Documents, Pay property tax, Pay maintenance and membership fee etc.</p>
-				</div>
-			</div>
-		</div>
-	</section>
-<!-- End of owners intro section
-	============================================= -->
-
-<!-- Start of social media CTA section
-	============================================= -->
-	<section id="it-up-social-cta-owners" style="background: #f8f9fa; padding: 28px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
-		<div class="container text-center">
-			<span style="font-size: 20px; font-weight: 600; color: #444; margin-right: 20px; vertical-align: middle;">Follow us on Social Media</span>
-			<a href="https://www.facebook.com/profile.php?id=61582301592288" target="_blank" rel="noopener noreferrer" title="Facebook" style="color: #1877f2; font-size: 30px; margin: 0 12px; vertical-align: middle;"><i class="fab fa-facebook-f"></i></a>
-			<a href="https://x.com/myciti_bidadi" target="_blank" rel="noopener noreferrer" title="X (Twitter)" style="color: #111; font-size: 30px; margin: 0 12px; vertical-align: middle;"><i class="fab fa-twitter"></i></a>
-			<a href="https://www.instagram.com/myciti.bidadi" target="_blank" rel="noopener noreferrer" title="Instagram" style="color: #e1306c; font-size: 30px; margin: 0 12px; vertical-align: middle;"><i class="fab fa-instagram"></i></a>
-			<a href="https://youtube.com/@mycitibidadi" target="_blank" rel="noopener noreferrer" title="YouTube" style="color: #ff0000; font-size: 30px; margin: 0 12px; vertical-align: middle;"><i class="fab fa-youtube"></i></a>
-			<a href="https://threads.net/mycitibidadi" target="_blank" rel="noopener noreferrer" title="Threads" style="color: #111; font-size: 30px; margin: 0 12px; vertical-align: middle;"><i class="fab fa-threads"></i></a>
-		</div>
-	</section>
-<!-- End of social media CTA section
-	============================================= -->
+<!-- Sell/Buy banner + social strip (shared, see assets/js/mcoa-promo.js) -->
+	<script src="assets/js/mcoa-promo.js?v=20261205"></script>
 
 <!-- Start of announcements + fee schedule section
 	============================================= -->

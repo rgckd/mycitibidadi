@@ -16,6 +16,7 @@
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="assets/css/video.min.css">
 	<link rel="stylesheet" href="assets/css/it-source.css">
+	<link rel="stylesheet" href="assets/css/mcoa-promo.css?v=20261205">
 	<style>
 		.gallery-container {
 			background: #f8f9fa;
@@ -355,6 +356,9 @@
 		</div>
 	</header>
 <!-- End of header section ============================================= -->
+
+<!-- Sell/Buy banner + social strip (shared, see assets/js/mcoa-promo.js) -->
+	<script src="assets/js/mcoa-promo.js?v=20261205"></script>
 
 <!-- Start of gallery section ============================================= -->
 	<section class="gallery-container">
