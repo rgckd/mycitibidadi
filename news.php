@@ -16,7 +16,7 @@
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
 	<link rel="stylesheet" href="assets/css/video.min.css">
 	<link rel="stylesheet" href="assets/css/it-source.css">
-	<link rel="stylesheet" href="assets/css/mcoa-promo.css?v=20261205">
+	<link rel="stylesheet" href="assets/css/mcoa-promo.css?v=20261205b">
 	<style>
 		.news-container {
 			background: #f8f9fa;
@@ -277,7 +277,7 @@
 <!-- End of header section ============================================= -->
 
 <!-- Sell/Buy banner + social strip (shared, see assets/js/mcoa-promo.js) -->
-	<script src="assets/js/mcoa-promo.js?v=20261205"></script>
+	<script src="assets/js/mcoa-promo.js?v=20261205b"></script>
 
 <!-- Start of news section ============================================= -->
 	<section class="news-container">

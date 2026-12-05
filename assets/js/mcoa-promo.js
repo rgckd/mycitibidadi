@@ -153,10 +153,14 @@
 		applyType(form);
 	}
 
-	function openModal() {
+	function openModal(type) {
 		if (!modal) buildModal();
 		lastFocus = document.activeElement;
 		var form = modal.querySelector('form');
+		if (type) {
+			form.querySelector('input[name="type"][value="' + type + '"]').checked = true;
+			applyType(form);
+		}
 		form.hidden = false;
 		modal.querySelector('.mcoa-success').hidden = true;
 		showError(form, '');
@@ -170,6 +174,9 @@
 		modal.classList.remove('is-open');
 		document.documentElement.classList.remove('mcoa-modal-open');
 		if (lastFocus && lastFocus.focus) lastFocus.focus();
+		if (Object.prototype.hasOwnProperty.call(HASH_TYPES, location.hash) && history.replaceState) {
+			history.replaceState(null, '', location.pathname + location.search);
+		}
 	}
 
 	function submitForm(form) {
@@ -219,4 +226,21 @@
 	document.addEventListener('click', function (e) {
 		if (e.target.closest('[data-mcoa-open]')) openModal();
 	});
+
+	// Shareable links open the form directly:
+	//   https://mycitibidadi.com/#sell   (seller form)
+	//   https://mycitibidadi.com/#buy    (buyer form)
+	//   https://mycitibidadi.com/#contact-mcoa
+	var HASH_TYPES = { '#sell': 'sell', '#buy': 'buy', '#contact-mcoa': null };
+	function openFromHash() {
+		if (Object.prototype.hasOwnProperty.call(HASH_TYPES, location.hash)) {
+			openModal(HASH_TYPES[location.hash]);
+		}
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', openFromHash);
+	} else {
+		openFromHash();
+	}
+	window.addEventListener('hashchange', openFromHash);
 })();
